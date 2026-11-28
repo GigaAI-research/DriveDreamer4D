@@ -885,7 +885,9 @@ class BasicTrainer(nn.Module):
                 continue
             msg = model.load_state_dict(model_state_dict[class_name], strict=strict)
             logger.info(f"{class_name}: {msg}")
-        msg = super().load_state_dict(state_dict, strict)
+        # Metric modules (psnr, ssim, lpips) are the only stateful direct nn.Module attributes;
+        # ignore missing/unexpected keys from torchmetrics version differences.
+        msg = super().load_state_dict(state_dict, strict=False)
         logger.info(f"BasicTrainer: {msg}")
         
     def resume_from_checkpoint(

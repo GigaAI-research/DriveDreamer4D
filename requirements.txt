@@ -1,4 +1,3 @@
-xformers==0.0.18
 timm==0.9.5
 pytorch_msssim==1.0.0
 
